@@ -2,7 +2,7 @@
 
 Projeto de Ciência de Dados para prever o cancelamento de clientes de telecomunicações. O modelo XGBoost recebe o perfil do cliente e retorna a probabilidade de churn e uma classificação de risco, apoiando estratégias de retenção.
 
-**Em produção no Microsoft Azure:** [Testar aplicação](https://telco-churn-api.niceocean-f7122f5d.brazilsouth.azurecontainerapps.io/ui/?__theme=dark)
+**Deploy realizado:** Microsoft Azure Container Apps · [Demonstração em vídeo](#deploy-e-demonstração)
 
 **Modelo publicado:** [Hugging Face Hub](https://huggingface.co/GustavoSousa/telco-churn-xgboost)
 
@@ -13,7 +13,11 @@ Projeto de Ciência de Dados para prever o cancelamento de clientes de telecomun
 - **Decisão de negócio:** threshold selecionado para identificar cerca de 80% dos clientes que cancelam.
 - **Ciclo completo:** pipeline Python, MLflow, FastAPI, Gradio, testes, GitHub Actions, Docker e Azure Container Apps.
 
-## Demonstração
+## Deploy e demonstração
+
+A aplicação foi implantada no Microsoft Azure Container Apps, demonstrando o ciclo completo de desenvolvimento e disponibilização de um modelo de Machine Learning em produção.
+
+A demonstração online não está mais disponível, mas o vídeo abaixo apresenta o funcionamento da aplicação. O modelo treinado permanece disponível no [Hugging Face Hub](https://huggingface.co/GustavoSousa/telco-churn-xgboost), e o projeto pode ser reproduzido localmente seguindo as instruções deste repositório.
 
 <p align="center">
   <a href="assets/demo.mp4"><img src="assets/demo.gif" alt="Demonstração da aplicação de previsão de churn em produção" width="850"></a>
@@ -77,7 +81,7 @@ O pipeline salvo recebe as colunas brutas e aplica a limpeza, one-hot encoding, 
 
 ## Deploy no Azure
 
-A aplicação está disponibilizada no Azure Container Apps. A API FastAPI e a interface Gradio são empacotadas em Docker, mantendo as dependências do ambiente de execução.
+A aplicação foi implantada no Azure Container Apps. A API FastAPI e a interface Gradio são empacotadas em Docker, mantendo as dependências do ambiente de execução.
 
 | Componente | Responsabilidade |
 |---|---|
@@ -89,7 +93,7 @@ A aplicação está disponibilizada no Azure Container Apps. A API FastAPI e a i
 
 O navegador acessa a interface `/ui`, os dados são encaminhados para inferência e o pipeline retorna o risco de churn. O threshold registrado nos metadados determina a classificação final. Cada predição gera um registro nos logs da aplicação.
 
-**Acessos públicos:** [Interface em produção](https://telco-churn-api.niceocean-f7122f5d.brazilsouth.azurecontainerapps.io/ui/?__theme=dark) · [Modelo no Hugging Face](https://huggingface.co/GustavoSousa/telco-churn-xgboost).
+**Recursos do projeto:** [Demonstração em vídeo](assets/demo.mp4) · [Modelo no Hugging Face](https://huggingface.co/GustavoSousa/telco-churn-xgboost).
 
 ## Experimentos, testes e CI
 
@@ -114,7 +118,7 @@ Os testes automatizados com pytest abrangem dados, modelo e API. O GitHub Action
 
 ## Como rodar localmente
 
-Todos os comandos partem da raiz do repositório. Esta seção é destinada a quem deseja reproduzir o projeto, não é necessária para testar a aplicação publicada.
+Todos os comandos partem da raiz do repositório. Siga as instruções abaixo para reproduzir o projeto e testar a aplicação localmente.
 
 ```bash
 git clone https://github.com/GustavoSousa777/Telco-Customer-Churn.git
